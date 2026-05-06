@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         beStrictAboutCoverageMetadata="true">
+    <testsuites>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_KEY" value="base64:zJn8yVzD8RkRBO9zU5j3WJGJKA8VONtj0dYr0wJWpOA="/>
+        <env name="DB_CONNECTION" value="sqlite"/>
+        <env name="DB_DATABASE" value=":memory:"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="ZITHERA_SSO_BASE_URL" value="https://auth.zithera.test"/>
+        <env name="ZITHERA_SSO_CLIENT_ID" value="test-client-id"/>
+        <env name="ZITHERA_SSO_CLIENT_SECRET" value="test-secret"/>
+        <env name="ZITHERA_SSO_REDIRECT_URI" value="https://app.zithera.test/sso/callback"/>
+    </php>
+</phpunit>

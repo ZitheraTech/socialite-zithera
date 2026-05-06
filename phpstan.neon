@@ -1,0 +1,26 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - src/
+        - tests/
+    level: 8
+    treatPhpDocTypesAsCertain: false
+    parallel:
+        maximumNumberOfProcesses: 1
+    ignoreErrors:
+        # Mockery chain methods are dispatched dynamically.
+        - '#Call to an undefined method Mockery\\#'
+        # Pest Expectation template narrowing on dynamic chains
+        -
+            message: '#Unable to resolve the template type T(Value|AndValue) in #'
+            path: tests/*
+        # Dynamic Eloquent properties on TestSsoUser narrowed via fluent API
+        -
+            message: '#(Cannot access property .* on TestSsoUser\|null|Cannot access property .* on Illuminate\\Database\\Eloquent\\Model)#'
+            path: tests/*
+        # Guzzle Response body accepts string|false
+        -
+            message: '#Parameter \#3 \$body of class GuzzleHttp\\Psr7\\Response constructor expects #'
+            path: tests/*

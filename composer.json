@@ -1,0 +1,50 @@
+{
+    "name": "zithera/socialite-zithera",
+    "description": "Laravel Socialite driver and host-side helpers for Sign in with Zithera (zithera-sso).",
+    "license": "MIT",
+    "type": "library",
+    "keywords": ["zithera", "sso", "openid", "oauth", "socialite", "laravel"],
+    "require": {
+        "php": "^8.3",
+        "ext-openssl": "*",
+        "illuminate/contracts": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "laravel/socialite": "^5.10"
+    },
+    "require-dev": {
+        "larastan/larastan": "^2.0|^3.0",
+        "orchestra/testbench": "^8.0|^9.0|^10.0",
+        "pestphp/pest": "^2.0|^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^2.0|^3.0|^4.0",
+        "pestphp/pest-plugin-type-coverage": "^2.0|^3.0|^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Zithera\\SocialiteZithera\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Zithera\\SocialiteZithera\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Zithera\\SocialiteZithera\\SocialiteZitheraServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "stan": "phpstan analyse --memory-limit=2G",
+        "type-coverage": "@php -d memory_limit=512M vendor/bin/pest --type-coverage --min=90"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable"
+}
