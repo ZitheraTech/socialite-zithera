@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Zithera\SocialiteZithera\Tests;
 
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Encryption\Encrypter;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Socialite\SocialiteServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -36,6 +37,8 @@ abstract class TestCase extends Orchestra
      */
     protected function defineEnvironment($app): void
     {
+        $app['config']->set('app.key', 'base64:'.base64_encode(Encrypter::generateKey('aes-256-cbc')));
+
         $app['config']->set('services.zithera', [
             'client_id' => 'test-client-id',
             'client_secret' => 'test-secret',
